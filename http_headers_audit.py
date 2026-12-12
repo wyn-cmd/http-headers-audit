@@ -55,6 +55,18 @@ def audit_headers(headers_dict):
     }
 
 def fetch_and_audit(url):
+    # Reject non-string or empty URLs before building a request
+    if not isinstance(url, str) or not url.strip():
+        return {
+            'error': 'URL must be a non-empty string',
+            'url': url
+        }
+    # Restrict requests to HTTP and HTTPS schemes to avoid local file or FTP access
+    if not url.lower().startswith(('http://', 'https://')):
+        return {
+            'error': 'URL must use http:// or https://',
+            'url': url
+        }
     # Fetch URL headers using urllib with standard user agent
     req = urllib.request.Request(
         url,
